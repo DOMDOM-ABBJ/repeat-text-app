@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repeat Text Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f9f9f9;
+      color: #333;
+      max-width: 600px;
+      margin: auto;
+    }
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      background-color: #007bff;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    pre {
+      background: white;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Repeat Text Generator</h2>
+  <textarea id="text" rows="3" placeholder="Enter text to repeat..."></textarea>
+  <input id="count" type="number" placeholder="How many times?" />
+  <input id="spacing" type="number" placeholder="Blank lines between each (e.g. 7)" />
+  <button onclick="generate()">Generate</button>
+  <button onclick="downloadTxt()">Download .txt</button>
+
+  <h3>Result:</h3>
+  <pre id="output"></pre>
+
+  <script>
+    function generate() {
+      const text = document.getElementById('text').value.trim();
+      const count = parseInt(document.getElementById('count').value) || 1;
+      const spacing = parseInt(document.getElementById('spacing').value) || 0;
+      const blankLines = '\n'.repeat(spacing);
+      let result = '';
+
+      for (let i = 0; i < count; i++) {
+        result += text + '\n' + blankLines;
+      }
+
+      document.getElementById('output').textContent = result;
+    }
+
+    function downloadTxt() {
+      const content = document.getElementById('output').textContent;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'repeated_text.txt';
+      a.click();
+    }
+  </script>
+
+</body>
+</html>
